@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semáforo de la Prevención - ETS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-root">
+    <div class="card" id="main-card">
+
+        
+        <div class="top-bar">
+            <span class="game-title">Semáforo ETS</span>
+            <div class="score-pill">
+                Puntos <span class="score-num" id="pts">0</span>
+            </div>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-info">
+                <span id="prog-label">Pregunta 1 de 10</span>
+                <span id="prog-pct">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+            </div>
+        </div>
+
+        <div class="streak-bar">
+            <span class="streak-label">Racha:</span>
+            <div class="streak-dots" id="streak-dots"></div>
+            <span class="streak-bonus" id="streak-bonus">+2 bonus!</span>
+        </div>
+
+        
+        <div class="timer-ring">
+            <div class="timer-track">
+                <div class="timer-fill" id="timer-fill" style="width:100%"></div>
+            </div>
+            <span class="timer-text" id="timer-text">15</span>
+        </div>
+
+        <!-- Situation Card -->
+        <div class="situation-box" id="sit-box">
+            <span class="category-tag" id="cat-tag">Cargando...</span>
+            <span class="situation-text" id="sit-text">Preparando situación...</span>
+            <span class="hint-text" id="sit-hint"></span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="controls">
+            <button class="btn-choice btn-verde" id="btn-verde" onclick="checkAnswer('verde', event)">
+                <span class="btn-dot dot-verde"></span>
+                <span class="btn-label">Bajo / Nulo</span>
+            </button>
+            <button class="btn-choice btn-amarillo" id="btn-amarillo" onclick="checkAnswer('amarillo', event)">
+                <span class="btn-dot dot-amarillo"></span>
+                <span class="btn-label">Moderado</span>
+            </button>
+            <button class="btn-choice btn-rojo" id="btn-rojo" onclick="checkAnswer('rojo', event)">
+                <span class="btn-dot dot-rojo"></span>
+                <span class="btn-label">Alto Riesgo</span>
+            </button>
+        </div>
+
+        <!-- Feedback -->
+        <div id="feedback-area"></div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
